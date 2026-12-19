@@ -5,28 +5,23 @@
 const portfolio = {
   nombre: 'Wilmer Sarpec',
   iniciales: 'TN',
-  roles: [
-    'Ingeniero en Sistemas',
-    'Desarrollador Full Stack',
-    'Administrador de Bases de Datos',
-    'Entusiasta de DevOps',
-  ],
+  roles: ['Desarrollador de Software', 'Desarrollador Full Stack Junior'],
   resumen:
     'Diseño y construyo soluciones de software escalables, seguras y eficientes. Me apasiona convertir problemas complejos en sistemas simples y bien hechos.',
   ubicacion: 'Guatemala',
-  correo: 'tucorreo@ejemplo.com',
+  correo: 'sarpecwilmer7@gmail.com',
   // WhatsApp: número completo con código de país, solo dígitos (502 = Guatemala)
-  whatsapp: '50200000000',
+  whatsapp: '50230037317',
   whatsappMensaje: 'Hola, vi tu portafolio y me gustaría contactarte.',
 
   sobreMi: [
-    'Soy Ingeniero en Sistemas con experiencia en desarrollo web, administración de bases de datos e infraestructura. Disfruto trabajar en todo el ciclo de vida del software: desde el análisis de requerimientos hasta el despliegue y mantenimiento.',
+    'Soy Desarrollador de Software con experiencia en el desarrollo de aplicaciones web, móviles y de escritorio. Me apasiona convertir problemas complejos en sistemas simples y bien hechos.',
     'Me interesa la arquitectura de software, la automatización y las buenas prácticas de seguridad. Siempre busco aprender nuevas tecnologías y aplicarlas para generar valor real en cada proyecto.',
   ],
 
   estadisticas: [
-    { valor: '5+', texto: 'Años de experiencia' },
-    { valor: '30+', texto: 'Proyectos completados' },
+    { valor: '1+', texto: 'Años de experiencia' },
+    { valor: '7+', texto: 'Proyectos completados' },
     { valor: '10+', texto: 'Tecnologías dominadas' },
     { valor: '100%', texto: 'Compromiso' },
   ],
@@ -34,24 +29,20 @@ const portfolio = {
   // Solo nombres de herramientas: sin barras ni porcentajes
   habilidades: [
     {
-      icono: '💻',
       categoria: 'Frontend',
-      items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap', 'Tailwind CSS'],
+      items: ['HTML5', 'CSS3', 'JavaScript', 'React-Native', 'Bootstrap', 'Tailwind CSS', 'Angular', 'React'],
     },
     {
-      icono: '⚙️',
       categoria: 'Backend',
-      items: ['Node.js', 'Express', 'Python', 'Java', 'PHP', 'APIs REST'],
+      items: ['Node.js', 'Express', 'Python', 'Java', 'PHP', 'APIs REST', 'C#', 'ASP.NET'],
     },
     {
-      icono: '🗄️',
       categoria: 'Bases de datos',
-      items: ['SQL Server', 'MySQL', 'PostgreSQL', 'MongoDB'],
+      items: ['SQL Server', 'MySQL', 'PostgreSQL', 'MongoDB', 'Firebase'],
     },
     {
-      icono: '🛠️',
       categoria: 'Herramientas',
-      items: ['Git', 'GitHub', 'VS Code', 'Docker', 'Postman', 'Linux', 'Figma'],
+      items: ['Git', 'GitHub', 'VS Code', 'Docker', 'Postman', 'Linux'],
     },
   ],
 
@@ -59,17 +50,17 @@ const portfolio = {
   // Si la imagen no existe, la tarjeta muestra un degradado de respaldo.
   proyectos: [
     {
-      imagen: 'img/proyectos/inventario.jpg',
-      titulo: 'Sistema de inventario',
+      imagen: 'img/ASI.png',
+      titulo: ' chatblest – Control de Gastos',
       descripcion:
-        'Aplicación web para el control de inventario en tiempo real, con reportes, alertas de stock mínimo y roles de usuario.',
-      tags: ['Node.js', 'Express', 'MySQL'],
+        'ontrola tus gastos y presupuesto desde Android con ayuda de inteligencia artificial. Registra tus gastos, consulta tu presupuesto y guarda tus tickets fácilmente.',
+      tags: ['PHP', 'Laravel', 'React', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
       categoria: 'Web',
-      repo: '#',
-      demo: '#',
+      repo: 'https://github.com/123Sarpec/ctrlGastosAI.git',
+      demo: 'https://drive.google.com/file/d/1V23-6d3eQoSqY7zV3-691XO_9J7RwpOb/view?usp=sharing',
     },
     {
-      imagen: 'img/proyectos/citas.jpg',
+      imagen: 'img/proyecto1.png',
       titulo: 'Gestión de citas médicas',
       descripcion: 'Plataforma para agendar y administrar citas, con notificaciones por correo y panel administrativo.',
       tags: ['React', 'Firebase'],
@@ -78,7 +69,7 @@ const portfolio = {
       demo: '#',
     },
     {
-      imagen: 'img/proyectos/dashboard.jpg',
+      imagen: 'img/',
       titulo: 'Dashboard de ventas',
       descripcion:
         'Tablero interactivo con indicadores clave de negocio, gráficas y filtros dinámicos a partir de una base de datos relacional.',
@@ -222,8 +213,7 @@ function renderSkills() {
     .map(
       (h) => `
     <article class="skill-card reveal">
-      <div class="skill-card__icon">${h.icono}</div>
-      <h3>${h.categoria}</h3>
+          <h3>${h.categoria}</h3>
       <ul class="tools">${h.items.map((nombre) => `<li>${nombre}</li>`).join('')}</ul>
     </article>`,
     )
@@ -393,6 +383,16 @@ function setupNav() {
   );
 }
 
+// Modo claro / oscuro (se guarda en localStorage)
+function setupTheme() {
+  const root = document.documentElement;
+  $('themeToggle').addEventListener('click', () => {
+    const nuevo = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', nuevo);
+    localStorage.setItem('tema', nuevo);
+  });
+}
+
 // Reglas de validación de cada campo: devuelven el mensaje de error o ""
 const reglas = {
   nombre: (v) => (!v ? 'El nombre es obligatorio.' : v.length < 3 ? 'El nombre debe tener al menos 3 caracteres.' : ''),
@@ -464,5 +464,6 @@ document.addEventListener('DOMContentLoaded', () => {
   typeTerminal();
   setupReveal();
   setupNav();
+  setupTheme();
   setupForm();
 });

@@ -7,6 +7,14 @@
   <title>Portafolio | Ingeniero en Sistemas</title>
   <meta name="description" content="Portafolio profesional de un Ingeniero en Sistemas.">
   <link rel="stylesheet" href="style.css">
+  <!-- Aplica el tema guardado antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('tema');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 
 <body>
@@ -14,18 +22,31 @@
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#inicio" class="nav__logo" id="logo"></a>
-      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <!-- <span></span><span></span><span></span> -->
-      </button>
       <nav>
         <ul class="nav__links" id="navLinks">
+          <li><a href="#inicio">Inicio</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#experiencia">Certificaciones</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+      <div class="nav__actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24">
+            <path
+              d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM3 11h2a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16 0h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2ZM5.64 4.22l1.42 1.42a1 1 0 0 1-1.42 1.42L4.22 5.64a1 1 0 0 1 1.42-1.42Zm12.72 12.72 1.42 1.42a1 1 0 0 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 1.42-1.42ZM19.78 5.64l-1.42 1.42a1 1 0 0 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42ZM7.06 18.36l-1.42 1.42a1 1 0 0 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42Z" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
+        <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -65,7 +86,7 @@
     <!-- Habilidades -->
     <section class="section section--alt" id="habilidades">
       <div class="container">
-        <h2 class="section__title"><span>02.</span> Habilidades</h2>
+        <h2 class="section__title">Habilidades</h2>
         <div class="skills" id="skills"></div>
       </div>
     </section>
@@ -73,7 +94,7 @@
     <!-- Proyectos -->
     <section class="section" id="proyectos">
       <div class="container">
-        <h2 class="section__title"><span>03.</span> Proyectos</h2>
+        <h2 class="section__title">Proyectos</h2>
         <div class="filters" id="filters"></div>
         <div class="projects" id="projects"></div>
       </div>
@@ -82,7 +103,7 @@
     <!-- Experiencia -->
     <section class="section section--alt" id="experiencia">
       <div class="container">
-        <h2 class="section__title"><span>04.</span> Experiencia y educación</h2>
+        <h2 class="section__title">Experiencia y educación</h2>
         <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
