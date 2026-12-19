@@ -4,7 +4,7 @@
    ========================================================= */
 const portfolio = {
   nombre: 'Wilmer Sarpec',
-  iniciales: 'TN',
+  iniciales: 'WS',
   roles: ['Desarrollador de Software', 'Desarrollador Full Stack Junior'],
   resumen:
     'Diseño y construyo soluciones de software escalables, seguras y eficientes. Me apasiona convertir problemas complejos en sistemas simples y bien hechos.',
@@ -53,7 +53,7 @@ const portfolio = {
       imagen: 'img/ASI.png',
       titulo: ' chatblest – Control de Gastos',
       descripcion:
-        'ontrola tus gastos y presupuesto desde Android con ayuda de inteligencia artificial. Registra tus gastos, consulta tu presupuesto y guarda tus tickets fácilmente.',
+        'Controla tus gastos y presupuesto desde Android con ayuda de inteligencia artificial. Registra tus gastos, consulta tu presupuesto y guarda tus tickets fácilmente.',
       tags: ['PHP', 'Laravel', 'React', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
       categoria: 'Web',
       repo: 'https://github.com/123Sarpec/ctrlGastosAI.git',
@@ -61,22 +61,21 @@ const portfolio = {
     },
     {
       imagen: 'img/proyecto1.png',
-      titulo: 'Gestión de citas médicas',
-      descripcion: 'Plataforma para agendar y administrar citas, con notificaciones por correo y panel administrativo.',
-      tags: ['React', 'Firebase'],
-      categoria: 'Web',
-      repo: '#',
-      demo: '#',
+      titulo: 'AppRestaurant',
+      descripcion: 'Sistema web y aplicación Android para restaurantes que optimiza la gestión de pedidos y operaciones. Permite administrar el menú, recibir órdenes en tiempo real, gestionar pedidos desde dispositivos móviles.',
+      tags: ['React', 'React-Native', 'Tailwind CSS', 'JavaScript'],
+      categoria: 'Web/Android',
+      repo: 'https://github.com/123Sarpec/AppRestaurant.git',
+      demo: 'https://restaurante-9f5bd.web.app/',
+      video: 'https://vimeo.com/1105651488?share=copy#t=0',
     },
     {
-      imagen: 'img/',
-      titulo: 'Dashboard de ventas',
-      descripcion:
-        'Tablero interactivo con indicadores clave de negocio, gráficas y filtros dinámicos a partir de una base de datos relacional.',
-      tags: ['Python', 'SQL Server', 'Power BI'],
+      imagen: 'img/dataware.png',
+      titulo: 'AdventureWorksDW2022',
+      descripcion: 'Desarrollo de un Data Warehouse con modelo estrella, cubo OLAP y visualización de indicadores de ventas en Grafana mediante Docker y SQL Server.',
+      tags: ['Docker', 'SQL Server', 'Grafana', 'OLAP', 'Visual Studio', 'Linux'],
       categoria: 'Datos',
-      repo: '#',
-      demo: '#',
+      video: 'https://vimeo.com/1105655337',
     },
     {
       imagen: 'img/proyectos/api-auth.jpg',
@@ -114,9 +113,9 @@ const portfolio = {
   trayectoria: [
     {
       tipo: 'trabajo',
-      fecha: '2023 — Actualidad',
+      fecha: '2025 — Actualidad',
       titulo: 'Desarrollador Full Stack',
-      lugar: 'Empresa Tecnológica S.A.',
+      lugar: 'Digecam.',
       descripcion:
         'Desarrollo y mantenimiento de aplicaciones web internas, diseño de APIs y optimización de consultas a bases de datos.',
     },
@@ -166,7 +165,9 @@ const icons = {
   mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6l8 5 8-5v2.24Z"/></svg>',
   external:
     '<svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7ZM19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7Z"/></svg>',
-};
+  play:
+    '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg>',
+  };
 
 /* =========================================================
    RENDERIZADO
@@ -232,6 +233,7 @@ function renderProjects(filtro = 'Todos') {
         <div class="project__links">
           ${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener" aria-label="Código de ${p.titulo}">${icons.github}</a>` : ''}
           ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" aria-label="Demo de ${p.titulo}">${icons.external}</a>` : ''}
+          ${p.video ? `<a href="${p.video}" target="_blank" rel="noopener" aria-label="Video de ${p.titulo}">${icons.play}</a>` : ''}
         </div>
       </div>
       <h3>${p.titulo}</h3>
@@ -262,7 +264,7 @@ function renderTimeline() {
     .map(
       (t) => `
     <li class="timeline__item reveal${t.tipo === 'educacion' ? ' timeline__item--edu' : ''}">
-      <span class="timeline__date">${t.tipo === 'educacion' ? '🎓 ' : '💼 '}${t.fecha}</span>
+      <span class="timeline__date">${t.tipo === 'educacion' ? ' ' : ' '}${t.fecha}</span>
       <h3>${t.titulo}</h3>
       <p class="timeline__place">${t.lugar}</p>
       <p>${t.descripcion}</p>
@@ -310,31 +312,39 @@ function typeRoles() {
 
 // Terminal decorativa del hero
 function typeTerminal() {
-  const lineas = [
-    `<span class="t-prompt">$</span> whoami`,
-    `${portfolio.nombre.toLowerCase().replace(/\s+/g, '_')}`,
-    ``,
-    `<span class="t-prompt">$</span> cat perfil.json`,
-    `{`,
-    `  <span class="t-key">"rol"</span>: <span class="t-str">"${portfolio.roles[0]}"</span>,`,
-    `  <span class="t-key">"ubicacion"</span>: <span class="t-str">"${portfolio.ubicacion}"</span>,`,
-    `  <span class="t-key">"stack"</span>: [<span class="t-str">"JS"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"SQL"</span>],`,
-    `  <span class="t-key">"disponible"</span>: <span class="t-str">true</span>`,
-    `}`,
-    ``,
-    `<span class="t-prompt">$</span> <span class="cursor">▋</span>`,
-  ];
-  const term = $('terminal');
-  if (reduceMotion) {
-    term.innerHTML = lineas.join('\n');
-    return;
-  }
-  let i = 0;
-  (function next() {
-    if (i >= lineas.length) return;
-    term.innerHTML = lineas.slice(0, ++i).join('\n');
-    setTimeout(next, 220);
-  })();
+    const lineas = [
+        `<span class="t-comment">&lt;?php</span>`,
+        ``,
+        `<span class="t-key">$nombre</span> = <span class="t-str">"${portfolio.nombre}"</span>;`,
+        `<span class="t-key">$rol</span> = <span class="t-str">"${portfolio.roles[0]}"</span>;`,
+        `<span class="t-key">$ubicacion</span> = <span class="t-str">"${portfolio.ubicacion}"</span>;`,
+        `<span class="t-key">$lenguajes</span> = [`,
+        `    <span class="t-str">"PHP"</span>,`,
+        `    <span class="t-str">"JavaScript"</span>,`,
+        `    <span class="t-str">"SQL"</span>`,
+        `];`,
+        `<span class="t-key">$disponible</span> = <span class="t-str">true</span>;`,
+        `<span class="t-comment">?&gt;</span>`,
+        ``,
+        `<span class="t-prompt">$</span> <span class="cursor">▋</span>`
+    ];
+
+    const term = $('terminal');
+
+    if (reduceMotion) {
+        term.innerHTML = lineas.join('\n');
+        return;
+    }
+
+    let i = 0;
+
+    (function next() {
+        if (i >= lineas.length) return;
+
+        term.innerHTML = lineas.slice(0, ++i).join('\n');
+
+        setTimeout(next, 220);
+    })();
 }
 
 // Aparición al hacer scroll
@@ -383,7 +393,7 @@ function setupNav() {
   );
 }
 
-// Modo claro / oscuro (se guarda en localStorage)
+// Modo claro / oscuro (se guarda en localStorage)F2023
 function setupTheme() {
   const root = document.documentElement;
   $('themeToggle').addEventListener('click', () => {

@@ -472,7 +472,7 @@ img {
   align-items: start;
 }
 
-.about__text p + p {
+.about__text p+p {
   margin-top: 1rem;
 }
 
@@ -629,13 +629,11 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 17, 32, 0) 0%,
-    rgba(11, 17, 32, 0.35) 30%,
-    rgba(11, 17, 32, 0.85) 55%,
-    rgba(11, 17, 32, 0.97) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(11, 17, 32, 0) 0%,
+      rgba(11, 17, 32, 0.35) 30%,
+      rgba(11, 17, 32, 0.85) 55%,
+      rgba(11, 17, 32, 0.97) 100%);
 }
 
 .project:hover {
@@ -963,6 +961,7 @@ img {
 
 /* Tablet */
 @media (max-width: 900px) {
+
   .hero__inner,
   .about {
     grid-template-columns: 1fr;
